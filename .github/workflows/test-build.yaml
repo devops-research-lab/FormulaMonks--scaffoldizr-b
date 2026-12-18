@@ -3,7 +3,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
       with:
         fetch-depth: 0
         fetch-tags: true
@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/')
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Mise Tools install
       uses: jdx/mise-action@v2
       with:
@@ -93,7 +93,7 @@ jobs:
           target: aarch64-apple-darwin
           runs-on: macos-14
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
       with:
         ref: ${{ contains(github.ref, '-beta') && 'develop' || 'main' }}
     - name: Mise Tools install
